@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en" translate="no">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google" content="notranslate" />
+  <title>Google Classroom</title>
+  <link id="favicon" rel="icon" type="image/png" href="https://ssl.gstatic.com/classroom/favicon.png" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: #ffffff;
+    }
+    iframe {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      border: none;
+    }
+  </style>
+</head>
+<body>
+  <iframe
+    src="https://rook.best"
+    title="Space"
+    sandbox="allow-scripts allow-same-origin allow-forms allow-pointer-lock allow-modals"
+    allow="encrypted-media; fullscreen; clipboard-read; clipboard-write; autoplay; microphone; camera"
+    allowfullscreen
+  ></iframe>
+
+  <script>
+    // Block popups on the parent window
+    window.open = function() {
+      console.log("Blocked redirect/popup attempt");
+      return null;
+    };
+
+    // Fallback inline Google Classroom icon if external favicon is blocked
+    const fallbackSvg =
+      "data:image/svg+xml," +
+      encodeURIComponent(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">' +
+        '<rect x="4" y="6" width="40" height="36" rx="4" fill="#F6BB18"/>' +
+        '<rect x="8" y="10" width="32" height="28" rx="2" fill="#25A667"/>' +
+        '<circle cx="24" cy="20" r="3.5" fill="#FFFFFF"/>' +
+        '<path d="M17 30c0-3.3 3.1-5.5 7-5.5s7 2.2 7 5.5v1H17v-1z" fill="#FFFFFF"/>' +
+        '<circle cx="15.5" cy="21.5" r="2.5" fill="#A8E6C3"/>' +
+        '<path d="M11 30c0-2.3 2-4 4.5-4 .8 0 1.5.2 2.1.5-1.3 1-2.1 2.3-2.1 3.8V31H11v-1z" fill="#A8E6C3"/>' +
+        '<circle cx="32.5" cy="21.5" r="2.5" fill="#A8E6C3"/>' +
+        '<path d="M37 30c0-2.3-2-4-4.5-4-.8 0-1.5.2-2.1.5 1.3 1 2.1 2.3 2.1 3.8V31H37v-1z" fill="#A8E6C3"/>' +
+        '<rect x="27" y="35" width="9" height="2.5" rx="1" fill="#FFFFFF"/>' +
+        '</svg>'
+      );
+
+    const img = new Image();
+    img.onerror = () => {
+      document.getElementById("favicon").href = fallbackSvg;
+    };
+    img.src = "https://ssl.gstatic.com/classroom/favicon.png";
+  </script>
+</body>
+</html>
